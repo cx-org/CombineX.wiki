@@ -1,10 +1,10 @@
 ## For Package User
 
-Some package allows you to chooes underlying Combine implementation (`Combine` or `CombineX`).
+Some packages allows you to chooes underlying Combine implementation (`Combine` or `CombineX`).
 
-For non-Apple-platform, `CombineX` is the only choice, A Combine Compatible Package should automatically select `CombineX` implementation.
+For non Apple platforms, `CombineX` is the only choice, A Combine Compatible Package should automatically select `CombineX` as the implementation.
 
-For Apple platform, `Combine` is preferred, you can set env variable `SWIFT_PACKAGE_USE_COMBINEX` to use `CombineX`.
+On Apple platforms, `Combine` is preferred, you can set the env variable `SWIFT_PACKAGE_USE_COMBINEX` to use `CombineX`.
 
 ```shell
 $ export SWIFT_PACKAGE_USE_COMBINEX="true"
@@ -20,7 +20,7 @@ $ open Package.swift
 
 ## For Package Creator
 
-To create a Combine Compatible Package, you read env variable and config your package accordingly.
+To create a Combine compatible package, you need to configure your code according to the value of env variable.
 
 [CXCompatible](https://github.com/cx-org/CXCompatible) does the hard work for you. you can easily write underlayer-unrelated code.
 
@@ -62,7 +62,7 @@ let useCombineX = true
 if useCombineX {
     // Your package config with CombineX
     // you should define a compilation condition `USE_COMBINEX` here
-    // let combineSwiftSetting = [SwiftSetting.define("USE_COMBINEX")]
+    let combineSwiftSetting = [SwiftSetting.define("USE_COMBINEX")]
 } else {
     // Your package config with Combine
 }
