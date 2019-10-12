@@ -1,6 +1,4 @@
-# Combine Compatible Package
-
-### For Package User
+## For Package User
 
 Some package allows you to chooes underlying Combine implementation (`Combine` or `CombineX`).
 
@@ -20,7 +18,7 @@ $ killall Xcode
 $ open Package.swift
 ```
 
-### For Package Creator
+## For Package Creator
 
 To create a Combine Compatible Package, you read env variable and config your package accordingly.
 
