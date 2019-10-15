@@ -1,6 +1,6 @@
 ## For Package User
 
-Some packages allows you to chooes underlying Combine implementation (`Combine` or `CombineX`).
+Some packages allows you to choose underlying Combine implementation (`Combine` or `CombineX`).
 
 For non Apple platforms, `CombineX` is the only choice, A Combine Compatible Package should automatically select `CombineX` as the implementation.
 
