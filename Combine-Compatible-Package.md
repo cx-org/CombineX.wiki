@@ -54,8 +54,8 @@ import CXShim // Thats all!
 
 You can specify underlying Combine implementation via env variable. 
 
-- Set `SWIFT_PACKAGE_USE_COMBINE` to use CombineX.
-- Set `SWIFT_PACKAGE_USE_COMBINEX` to use Apple's Combine.
+- Set `SWIFT_PACKAGE_USE_COMBINEX` to use CombineX.
+- Set `SWIFT_PACKAGE_USE_COMBINE` to use Apple's Combine.
 
 ```shell
 $ export SWIFT_PACKAGE_USE_COMBINEX="true"
@@ -69,7 +69,9 @@ $ killall Xcode
 $ open Package.swift
 ```
 
-If no env variable is set, `CXShim` automatically select appropriate Combine implementation. Especially, on Apple platforms, `Combine` is preferred, so **you won't accidentally introduce third party dependency, unless you explicitly specified.**
+If no env variable is set, `CXShim` automatically select appropriate Combine implementation. 
+
+Especially, on Apple platforms, `Combine` is preferred, so **you won't accidentally introduce third party dependency, unless you explicitly specified.**
 
 ## Other Combine Implementation
 
