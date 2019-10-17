@@ -87,7 +87,7 @@ Especially, on Apple platforms, `Combine` is preferred, so **you won't accidenta
 
 ## Other Combine Implementation
 
-Note: These project are not part of CombineX. They may have different consistent level with Apple's Combine than [we promised](https://github.com/cx-org/CombineX/wiki/Combine-Consistency), and may not pass our test suit. We do not make any warranty of any kind for them.
+Disclaimer: These project are not part of CombineX. They may have different consistent level with Apple's Combine than [we promised](https://github.com/cx-org/CombineX/wiki/Combine-Consistency), and may not pass our test suit. We do not make any warranty of any kind for them.
 
 Library | Env Variable
 --- | ---
