@@ -6,7 +6,7 @@ However, there's still some behavior that not guaranteed to be consistent with A
 
 It's not possible for technical reason. Currently Swift is not able to disambiguate between two modules that define the same method or property. Directly extending these type introduces ambiguity therefore you can use neither of them. This bug is tracked [here](https://bugs.swift.org/browse/SR-11183).
 
-To solve this problem, we introduced `cx` namespace. You need to write `result.cx.publisher` or `dispatchQueue.cx.schedule(...)`. We promise their behavior is consistent beside `cx` namespace.
+To solve this problem, we introduced `cx` namespace. You need to write `result.cx.publisher` or `dispatchQueue.cx.schedule(...)`. We promise their behavior is identical to Apple's Combine, beside the `cx` namespace.
 
 ### Description and Mirror
 
