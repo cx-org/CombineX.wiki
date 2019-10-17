@@ -1,4 +1,4 @@
-CombineX is committed to providing completely consistent behavior with Apple's Combine. Any inconsistent behavior is considered as a bug. Our test suit also run against Apple's Combine.
+CombineX is committed to providing identical behavior with Apple's Combine. Any inconsistent behavior is considered as a bug. Our test suit also run against Apple's Combine.
 
 However, there's still some behavior that not guaranteed to be consistent with Apple's Combine:
 
