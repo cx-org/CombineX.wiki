@@ -38,7 +38,7 @@ Further more, no matter which Combine implementaion you choose for whatever plat
 
 ## Solution
 
-Introducing CXShim. It dynamically choose appropriate Combine implementation at build time according to env variable. You only need one single dependency, no more compilation conditions.
+Introducing `CXShim`. It dynamically choose appropriate Combine implementation at build time according to env variable. You only need one single dependency, no more compilation conditions.
 
 <details>
 <summary>Example</summary>
