@@ -83,7 +83,7 @@ $ open Package.swift
 
 If no env variable is set, `CXShim` automatically select appropriate Combine implementation. 
 
-Especially, on Apple platforms, `Combine` is preferred, so **you won't accidentally introduce third party dependency, unless you explicitly specified.**
+Especially, on Apple platforms, `Combine` is preferred, so **you won't accidentally introduce third party dependency, unless you / your package users explicitly specified.**
 
 ## Other Combine Implementation
 
