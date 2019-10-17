@@ -1,15 +1,66 @@
-## For Package User
+A combine compatible package let you choose underlying Combine implementation, without modifying any code / package description.
 
-Some packages allows you to choose underlying Combine implementation (`Combine` or `CombineX`).
+## Why
 
-For non Apple platforms, `CombineX` is the only choice, A Combine Compatible Package should automatically select `CombineX` as the implementation.
+It's common to use open souces Combine implementaion as a `Combine` polyfill on lower version macOS, iOS, and Linux. 
 
-On Apple platforms, `Combine` is preferred, you can set the env variable `SWIFT_PACKAGE_USE_COMBINEX` to use `CombineX`.
+For cross platform applications, You need lots of compilation conditions, like this:
+
+```swift
+// in Package.swift
+#if canImport(Combine)
+let packageDependencies: [Package.Dependency] = []
+let targetDependencies: [Target.Dependency] = []
+#else
+let packageDependencies = [Package.Dependency.package(url: "https://github.com/cx-org/CombineX", ...]
+let targetDependencies: [Target.Dependency] = ["CombineX"]
+#endif
+// config package accordingly
+
+// in code
+#if canImport(Combine)
+import Combine
+#else
+import CombineX
+#endif
+```
+
+It's not that simple for libraries. Once you choose Apple's Combine, there's no way you can use open souces Combine implementaion as polyfill for lower OS version. In contrast, once you choose open souces Combine implementaion to support lower version OS, you have to bundle the whole third party Combine, even your user targets on new OS version.
+
+Further more, no matter which Combine implementaion you choose for whatever platform, **you are forcing you user to do the same choice. Even worse, If two libraries make different choice, they are inherently incompatiable!**
+
+## Solution
+
+Introducing CXShim. It dynamically choose appropriate Combine implementation at build time according to env variable. You only need one single dependency, no more compilation conditions.
+
+```swift
+// in Package.swift
+let package = Package(
+    name: "MyAwesomePackage",
+    ...
+    dependencies: [
+        .package(url: "https://github.com/cx-org/CombineX", ...),
+    ],
+    targets: [
+        .target(name: "MyAwesomePackage", dependencies: ["CXShim"]),
+    ]
+}
+
+// in code
+import CXShim // Thats all!
+```
+
+## Usage
+
+You can specify underlying Combine implementation via env variable. 
+
+- Set `SWIFT_PACKAGE_USE_COMBINE` to use CombineX.
+- Set `SWIFT_PACKAGE_USE_COMBINEX` to use Apple's Combine.
 
 ```shell
 $ export SWIFT_PACKAGE_USE_COMBINEX="true"
 
-# for command line instruction, execute with env variable
+# for CLI tools, execute with env variable
 $ swift ...
 $ xcodebuild ...
 
@@ -18,61 +69,12 @@ $ killall Xcode
 $ open Package.swift
 ```
 
-## For Package Creator
+If no env variable is set, `CXShim` automatically select appropriate Combine implementation. Especially, on Apple platforms, `Combine` is preferred, so **you won't accidentally introduce third party dependency, unless you explicitly specified.**
 
-To create a Combine compatible package, you need to configure your code according to the value of env variable.
+## Other Combine Implementation
 
-[CXCompatible](https://github.com/cx-org/CXCompatible) does the hard work for you. you can easily write underlayer-unrelated code.
+Note: These project are not part of CombineX. They may have different consistent level with Apple's Combine than [we promised](https://github.com/cx-org/CombineX/wiki/Combine-Consistency), and may not pass our test suit. We do not make any warranty of any kind for them.
 
-```swift
-// in your Package.swift
-let package = Package(
-    ...
-    dependencies: [
-        .package(url: "https://github.com/cx-org/CXCompatible", .branch("master")),
-    ],
-    targets: [
-        .target(name: "MyAwesomePackage", dependencies: ["CXShim"]),
-    ]
-)
-```
-
-```swift
-// in your code
-import Foundation
-import CXShim // Automatically choose `Combine` or `CombineX`
-
-// Avoid name conflict between Foundation.Published and CXShim.Published
-typealias Published = CXShim.Published
-
-// Have Fun
-```
-
-Or you can do it yourself.
-
-```swift
-// in your Package.swift
-#if os(macOS) || os(iOS) || os(tvOS) || os(watchOS)
-import Foundation
-let useCombineX = ProcessInfo.processInfo.environment["SWIFT_PACKAGE_USE_COMBINEX"] != nil
-#else
-let useCombineX = true
-#endif
-
-if useCombineX {
-    // Your package config with CombineX
-    // you should define a compilation condition `USE_COMBINEX` here
-    let combineSwiftSetting = [SwiftSetting.define("USE_COMBINEX")]
-} else {
-    // Your package config with Combine
-}
-```
-
-```swift
-// in your code
-#if USE_COMBINEX
-import CombineX
-#else
-import Combine
-#endif
-```
+Library | Env Variable
+--- | ---
+[OpenCombine](https://github.com/broadwaylamb/OpenCombine) | `SWIFT_PACKAGE_USE_OPEN_COMBINE`
