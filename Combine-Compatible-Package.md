@@ -6,6 +6,11 @@ It's common to use open souces Combine implementaion as a `Combine` polyfill on 
 
 For cross platform applications, You need lots of compilation conditions, like this:
 
+
+
+<details>
+<summary>Boilerplate Code</summary>
+
 ```swift
 // in Package.swift
 #if canImport(Combine)
@@ -25,6 +30,8 @@ import CombineX
 #endif
 ```
 
+</details>
+
 It's not that simple for libraries. Once you choose Apple's Combine, there's no way you can use open souces Combine implementaion as polyfill for lower OS version. In contrast, once you choose open souces Combine implementaion to support lower version OS, you have to bundle the whole third party Combine, even your user targets on new OS version.
 
 Further more, no matter which Combine implementaion you choose for whatever platform, **you are forcing you user to do the same choice. Even worse, If two libraries make different choice, they are inherently incompatiable!**
@@ -32,6 +39,9 @@ Further more, no matter which Combine implementaion you choose for whatever plat
 ## Solution
 
 Introducing CXShim. It dynamically choose appropriate Combine implementation at build time according to env variable. You only need one single dependency, no more compilation conditions.
+
+<details>
+<summary>Example</summary>
 
 ```swift
 // in Package.swift
@@ -49,6 +59,8 @@ let package = Package(
 // in code
 import CXShim // Thats all!
 ```
+
+</details>
 
 ## Usage
 
