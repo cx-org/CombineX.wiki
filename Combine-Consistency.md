@@ -28,4 +28,4 @@ If you use CombineX as dependency, you may find following modules are also impor
 
 ### Others
 
-If you find any other inconsistency, please file a issue. Or even better, create a pull request that either fix it, or add test case about it.
+If you find any other inconsistency, please file an issue. Or even better, create a pull request that either fix it, or add test case about it.
