@@ -8,6 +8,8 @@ It's not possible for technical reason. Currently Swift is not able to disambigu
 
 To solve this problem, we introduced `cx` namespace. You need to write `result.cx.publisher` or `dispatchQueue.cx.schedule(...)`. We promise their behavior is identical to Apple's Combine, beside the `cx` namespace.
 
+The `cx` namespace, `CXWrapper` and `CXWrappable` protocol are exclusive to `CombineX`. You can import `CXCompatible` to use them with Apple's Combine.
+
 ### Description and Mirror
 
 Protocol conformance consistency is our goal. But we decide to treat `CustomStringConvertible`, `CustomDebugStringConvertible`, and `CustomReflectable` as implementation details. Our objects still conforms to these protocol, yet they might return different `description`, `debugDescription`, and `customMirror` from Apple's Combine. Here is the reason:
