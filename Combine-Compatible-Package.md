@@ -64,13 +64,13 @@ import CXShim // Thats all!
 
 ## Usage
 
-You can specify underlying Combine implementation via env variable. 
+You can specify underlying Combine implementation via env variable `CX_COMBINE_IMPLEMENTATION`. 
 
-- Set `SWIFT_PACKAGE_USE_COMBINEX` to use CombineX.
-- Set `SWIFT_PACKAGE_USE_COMBINE` to use Apple's Combine.
+- Set `CX_COMBINE_IMPLEMENTATION="CombineX"` to use CombineX.
+- Set `CX_COMBINE_IMPLEMENTATION="Combine"` to use Apple's Combine.
 
 ```shell
-$ export SWIFT_PACKAGE_USE_COMBINEX="true"
+$ export CX_COMBINE_IMPLEMENTATION="CombineX
 
 # for CLI tools, execute with env variable
 $ swift ...
@@ -89,6 +89,6 @@ Especially, on Apple platforms, `Combine` is preferred, so **you won't accidenta
 
 Disclaimer: These project are not part of CombineX. They may have different consistent level with Apple's Combine than [we promised](https://github.com/cx-org/CombineX/wiki/Combine-Consistency), and not necessarily pass our test suit. We do not make any warranty of any kind for them.
 
-Library | Env Variable
+Library | Value of `CX_COMBINE_IMPLEMENTATION`
 --- | ---
-[OpenCombine](https://github.com/broadwaylamb/OpenCombine) | `SWIFT_PACKAGE_USE_OPEN_COMBINE`
+[OpenCombine](https://github.com/broadwaylamb/OpenCombine) | `OpenCombine`
