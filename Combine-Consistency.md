@@ -25,6 +25,7 @@ Mirror is not part of our public API, obviously.
 If you use CombineX as dependency, you may find following modules are also importable. **It's not public API, use on your own risk.**
 
 - CXUtility
+- CXLibc
 
 ### Others
 
