@@ -1,6 +1,10 @@
-CombineX is committed to providing identical API and behavior with Apple's Combine. Any inconsistent behavior is considered as a bug. Our test suit also run against Apple's Combine.
+`CombineX` is committed to providing identical API and behavior with Apple's `Combine`. Any inconsistent behavior is considered as a bug. Our test suit also run against Apple's Combine.
 
-However, there's still some behavior that not guaranteed to be consistent with Apple's Combine:
+However, there's still some behavior that not guaranteed to be consistent with Apple's `Combine`:
+
+### Known Inconsistency
+
+[CXInconsistentTests](https://github.com/cx-org/CombineX/tree/master/Tests/CXInconsistentTests) contains known inconsistent behavior. Some of them need to be fixed.
 
 ### Extensions on Standard Library, Foundation, and Dispatch
 
@@ -8,7 +12,7 @@ It's not possible for technical reason. Currently Swift is not able to disambigu
 
 To solve this problem, we introduced `cx` namespace. You need to write `result.cx.publisher` or `dispatchQueue.cx.schedule(...)`. We promise their behavior is identical to Apple's Combine, beside the `cx` namespace.
 
-The `cx` namespace, `CXWrapper` and `CXWrappable` protocol are exclusive to `CombineX`. You can import `CXCompatible` to use them with Apple's Combine.
+The `cx` and `CXWrappers` namespace are exclusive to `CombineX`. You can import `CXCompatible` to use them with Apple's Combine.
 
 ### Description and Mirror
 
@@ -24,9 +28,12 @@ Mirror is not part of our public API, obviously.
 
 If you use CombineX as dependency, you may find following modules are also importable. **It's not public API, use on your own risk.**
 
-- CXUtility
 - CXLibc
+- CXUtility
+- CXNamespace
+
+> If you are using CocoaPods, these target are available even without import. Be careful.
 
 ### Others
 
-If you find any other inconsistency, please file an issue. Or even better, create a pull request that either fix it, or add test case about it.
+If you find any other inconsistency, please file an issue, or submit a test case to `CXInconsistentTests`.
