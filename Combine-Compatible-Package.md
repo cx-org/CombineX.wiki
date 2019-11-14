@@ -34,11 +34,11 @@ import CombineX
 
 It's not that simple for libraries. Once you choose Apple's Combine, there's no way you can use open souces Combine implementaion as polyfill for lower OS version. In contrast, once you choose open souces Combine implementaion to support lower version OS, you have to bundle the whole third party Combine, even your user targets on new OS version.
 
-Further more, no matter which Combine implementaion you choose for whatever platform, **you are forcing you user to do the same choice. Even worse, If two libraries make different choice, they are inherently incompatiable!**
+Further more, no matter which Combine implementation you choose for whatever platform, **you are forcing you client to do the same choice. Even worse, If two libraries make different choice, they are inherently incompatiable!**
 
 ## Solution
 
-Introducing `CXShim`. It dynamically choose appropriate Combine implementation at build time according to env variable. You only need one single dependency, no more compilation conditions.
+Introducing `CXShim`. It dynamically choose appropriate Combine implementation at build time according to environment variable. You only need one single dependency, no more compilation conditions.
 
 <details>
 <summary>Example</summary>
@@ -64,7 +64,7 @@ import CXShim // Thats all!
 
 ## Usage
 
-You can specify underlying Combine implementation via env variable `CX_COMBINE_IMPLEMENTATION`. 
+You can specify underlying Combine implementation via environment variable `CX_COMBINE_IMPLEMENTATION`. 
 
 - Set `CX_COMBINE_IMPLEMENTATION="CombineX"` to use CombineX.
 - Set `CX_COMBINE_IMPLEMENTATION="Combine"` to use Apple's Combine.
@@ -81,9 +81,9 @@ $ killall Xcode
 $ open Package.swift
 ```
 
-If no env variable is set, `CXShim` automatically select appropriate Combine implementation. 
+If no environment variable is set, `CXShim` automatically select appropriate Combine implementation. 
 
-Especially, on Apple platforms, `Combine` is preferred, so **you won't accidentally introduce third party dependency, unless you / your package users explicitly specified.**
+Especially, on Apple platforms, `Combine` is preferred, so **you won't accidentally introduce third party dependency, unless you / your client explicitly specified.**
 
 ## Other Combine Implementation
 
