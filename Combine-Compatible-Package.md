@@ -70,7 +70,7 @@ You can specify underlying Combine implementation via environment variable `CX_C
 - Set `CX_COMBINE_IMPLEMENTATION="Combine"` to use Apple's Combine.
 
 ```shell
-$ export CX_COMBINE_IMPLEMENTATION="CombineX
+$ export CX_COMBINE_IMPLEMENTATION="CombineX"
 
 # for CLI tools, execute with env variable
 $ swift ...
