@@ -1,4 +1,6 @@
-A combine compatible package let you choose underlying Combine implementation, without modifying any code / package description.
+A Combine compatible package let you choose underlying Combine implementation, without modifying any code / package description.
+
+[List of Combine compatible packages](https://github.com/topics/combine-compatible-package).
 
 ## Why
 
