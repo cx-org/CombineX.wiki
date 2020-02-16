@@ -34,7 +34,7 @@ import CombineX
 
 </details>
 
-It's not that simple for libraries. Once you choose Apple's Combine, there's no way you can use open souces Combine implementaion as polyfill for lower OS version. In contrast, once you choose open souces Combine implementaion to support lower version OS, you have to bundle the whole third party Combine, even your user targets on new OS version.
+It's not that simple for libraries. Once you choose Apple's Combine, there's no way you can use open souces Combine implementaion as polyfill for lower OS version. In contrast, once you choose open souces Combine to support lower version OS, you have to bundle the whole third party Combine, even your client targets on new OS version.
 
 Further more, no matter which Combine implementation you choose for whatever platform, **you are forcing you client to do the same choice. Even worse, If two libraries make different choice, they are inherently incompatiable!**
 
