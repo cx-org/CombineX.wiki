@@ -1,6 +1,6 @@
-`CombineX` is committed to providing identical API and behavior with Apple's `Combine`. Any inconsistent behavior is considered as a bug. Our test suit also run against Apple's Combine.
+`CombineX` is committed to providing identical API and behavior with Apple's `Combine`. Any inconsistent behavior is considered as a bug. Our test suit also run against Apple's `Combine`.
 
-However, there's still some behavior that not guaranteed to be consistent with Apple's `Combine`:
+However, there's still some behavior that is not guaranteed to be consistent with `Combine`:
 
 ### Known Inconsistency
 
@@ -8,21 +8,21 @@ However, there's still some behavior that not guaranteed to be consistent with A
 
 ### Extensions on Standard Library, Foundation, and Dispatch
 
-It's not possible for technical reason. Currently Swift is not able to disambiguate between two modules that define the same method or property. Directly extending these type introduces ambiguity therefore you can use neither of them. This bug is tracked [here](https://bugs.swift.org/browse/SR-11183).
+It's not possible for technical reason. Currently Swift is not able to disambiguate between two modules that define the same method or property. Directly extending these type introduces ambiguity therefore you can use neither of them. This issue is tracked [here](https://bugs.swift.org/browse/SR-11183).
 
 To solve this problem, we introduced `cx` namespace. You need to write `result.cx.publisher` or `dispatchQueue.cx.schedule(...)`. We promise their behavior is identical to Apple's Combine, beside the `cx` namespace.
 
-The `cx` and `CXWrappers` namespace are exclusive to `CombineX`. You can import `CXCompatible` to use them with Apple's Combine.
+The `cx` and `CXWrappers` namespace are exclusive to `CombineX`. You can import `CXCompatible` to use them with Apple's `Combine`.
 
 ### Description and Mirror
 
-Protocol conformance consistency is our goal. But we decide to treat `CustomStringConvertible`, `CustomDebugStringConvertible`, and `CustomReflectable` as implementation details. Our objects still conforms to these protocol, yet they might return different `description`, `debugDescription`, and `customMirror` from Apple's Combine. Here is the reason:
+Protocol conformance consistency is our goal. But we decide to treat `CustomStringConvertible`, `CustomDebugStringConvertible`, and `CustomReflectable` as implementation details. Our objects still conforms to these protocol, yet they might return different `description`, `debugDescription`, and `customMirror` from Apple's `Combine`. Here is the reason:
 
 - They are mostly used in debugging situation.
 - It adds a lot of bikeshedding work without obvious benifit.
-- The behavior of Apple's Combine is not consistent and actually leak implementation details. e.g: for `Publishers.TryMap`, Description of `Subscription` is "TryMap", but for `Publishers.Map` it's "PassthroughSubject".
+- The behavior of Apple's `Combine` is not consistent and actually leak implementation details. e.g: for `Publishers.TryMap`, Description of `Subscription` is "TryMap", but for `Publishers.Map` it's "PassthroughSubject".
 
-Mirror is not part of our public API, obviously.
+`Mirror` is not part of our public API, obviously.
 
 ### Utility Module
 
