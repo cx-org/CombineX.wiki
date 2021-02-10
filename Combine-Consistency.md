@@ -20,7 +20,7 @@ Protocol conformance consistency is our goal. But we decide to treat `CustomStri
 
 - They are mostly used in debugging situation.
 - It adds a lot of bikeshedding work without obvious benifit.
-- The behavior of Apple's `Combine` is not consistent and actually leak implementation details. e.g: for `Publishers.TryMap`, Description of `Subscription` is "TryMap", but for `Publishers.Map` it's "PassthroughSubject".
+- The behavior of Apple Combine is not consistent and actually leak implementation details. e.g: for `Publishers.TryMap`, Description of `Subscription` is "TryMap", but for `Publishers.Map` it's "PassthroughSubject".
 
 `Mirror` is not part of our public API, obviously.
 
