@@ -153,7 +153,7 @@ let pub: Optional.CX.Publisher = .init(42)
 //   Swift Type |    | Combine Type
 ```
 
-However it becomes a little bit trickery on `NSObject` Subclasses. The compiler can't distinguish between `NSObject.CX` and, say, `Timer.CX`. In this case, we have `CXWrapper`:
+However it becomes a little bit tricky on `NSObject` Subclasses. The compiler can't distinguish between `NSObject.CX` and, say, `Timer.CX`. In this case, we have `CXWrapper`:
 
 ```swift
 CXWrappers.Timer.publish(...)
