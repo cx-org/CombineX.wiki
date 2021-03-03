@@ -107,7 +107,7 @@ class A: ObservableObject {}
 
 `CXShim` export desired type. You just need to export them in your module:
 
-```
+```diff
 // create Typealias.swift
 
 + import CXShim
