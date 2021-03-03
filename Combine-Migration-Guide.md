@@ -136,7 +136,7 @@ let pub2 = URLSession.shared.cx.dataTaskPublisher(for: request)
 
 You also need `.cx` to pass non-Combine type as Combine protocol:
 
-```
+```swift
 pub.receive(on: DispatchQueue.main.cx)
 //            ^ pass as Scheduler
 
