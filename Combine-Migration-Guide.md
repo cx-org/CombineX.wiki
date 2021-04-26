@@ -75,7 +75,7 @@ You package is likely requires macOS 10.15 / iOS 13. With `CXShim`, it automatic
 ```diff
   let package = Package(
       name: "MyAwesomeLibrary",
-      // no requirements when using CombineX
+      // no requirements needed when using CombineX
 -     platforms: [
 -         .macOS(.v10_15), 
 -         .iOS(.v13),
@@ -88,7 +88,7 @@ You package is likely requires macOS 10.15 / iOS 13. With `CXShim`, it automatic
   
   // at the end of Package.swift
   
-  // system requirements when using system Combine
+  // you probably still need system requirements when using system Combine
 + if ProcessInfo.processInfo.combineImplementation == .combine {
 +     package.platforms = [.macOS(.v10_15), .iOS(.v13), .tvOS(.v13), .watchOS(.v6)]
 + }
