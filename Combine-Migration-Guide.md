@@ -124,7 +124,7 @@ class A: ObservableObject {}
 
 ## The `cx` Namespace
 
-As described above, some Combine extensions on non-Combine type are not overloadable. They needs to be accessed through `cx` namespace:
+As described above, some Combine extensions on non-Combine type are not overloadable. They need to be accessed through `cx` namespace:
 
 ```swift
 let pub1 = [1, 2, 3].cx.publisher
