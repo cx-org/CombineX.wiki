@@ -28,9 +28,7 @@ Protocol conformance consistency is our goal. But we decide to treat `CustomStri
 
 If you use CombineX as dependency, you may find following modules are also importable. **It's not public API, use on your own risk.**
 
-- CXLibc
 - CXUtility
-- CXNamespace
 
 > If you are using CocoaPods, these targets are available even without import. Be careful.
 
