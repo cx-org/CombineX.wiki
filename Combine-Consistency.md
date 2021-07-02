@@ -30,7 +30,7 @@ If you use CombineX as dependency, you may find following modules are also impor
 
 - CXUtility
 
-> If you are using CocoaPods, these targets are available even without import. Be careful.
+> If you are using CocoaPods, these module are available even without import. Be careful.
 
 ### Others
 
