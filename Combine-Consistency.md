@@ -12,7 +12,7 @@ It's not possible for technical reason. Currently Swift is not able to disambigu
 
 To solve this problem, we introduced `cx` namespace. You need to write `result.cx.publisher` or `dispatchQueue.cx.schedule(...)`. We promise their behavior is identical to Apple Combine, beside the `cx` namespace.
 
-The `cx` and `CXWrappers` namespace are exclusive to `CombineX`. You can import `CXCompatible` to use them with Apple Combine.
+The `cx` and `CXWrappers` namespace are exclusive to `CombineX`. You can use [`CXShim`](https://github.com/cx-org/CXShim) to use them with Apple Combine.
 
 ### Description and Mirror
 
