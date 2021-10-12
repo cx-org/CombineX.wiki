@@ -6,13 +6,9 @@ However, there's still some behavior that is not guaranteed to be consistent wit
 
 [CXInconsistentTests](https://github.com/cx-org/CombineX/tree/master/Tests/CXInconsistentTests) contains known inconsistent behavior. Some of them need to be fixed.
 
-### Extensions on Standard Library, Foundation, and Dispatch
+### API Violation
 
-It's not possible for technical reason. Currently Swift is not able to disambiguate between two modules that define the same method or property. Directly extending these type introduces ambiguity therefore you can use neither of them. This issue is tracked [here](https://bugs.swift.org/browse/SR-11183).
-
-To solve this problem, we introduced `cx` namespace. You need to write `result.cx.publisher` or `dispatchQueue.cx.schedule(...)`. We promise their behavior is identical to Apple Combine, beside the `cx` namespace.
-
-The `cx` and `CXWrappers` namespace are exclusive to `CombineX`. You can use [`CXShim`](https://github.com/cx-org/CXShim) to use them with Apple Combine.
+Combine handles API violation inconsistently. For example, if your `Publisher` send value without requesting demand, some Combine operator let these invalid value slip through, or drop values on the floor, or simply crash. Their behavior also changes over time. In CombineX, we leave such behavior unspecified and not necessarily sync with Apple Combine.
 
 ### Description and Mirror
 
@@ -23,6 +19,14 @@ Protocol conformance consistency is our goal. But we decide to treat `CustomStri
 - The behavior of Apple Combine is not consistent and actually leak implementation details. e.g: for `Publishers.TryMap`, Description of `Subscription` is "TryMap", but for `Publishers.Map` it's "PassthroughSubject".
 
 `Mirror` is not part of our public API, obviously.
+
+### Extensions on Standard Library, Foundation, and Dispatch
+
+It's not possible for technical reason. Currently Swift is not able to disambiguate between two modules that define the same method or property. Directly extending these type introduces ambiguity therefore you can use neither of them. This issue is tracked [here](https://bugs.swift.org/browse/SR-11183).
+
+To solve this problem, we introduced `cx` namespace. You need to write `result.cx.publisher` or `dispatchQueue.cx.schedule(...)`. We promise their behavior is identical to Apple Combine, beside the `cx` namespace.
+
+The `cx` and `CXWrappers` namespace are exclusive to `CombineX`. You can use [`CXShim`](https://github.com/cx-org/CXShim) to use them with Apple Combine.
 
 ### Utility Module
 
